@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "checks": {
+    "zlib_ng_233": true,
+    "PIL_loaded_from_relocated_wheel": true,
+    "observation/image_exact_png": true,
+    "observation/wrist_image_exact_png": true
+  },
+  "PIL_version": "12.3.0",
+  "zlib_version": "2.3.3",
+  "native_extensions_imported": [
+    "_imaging",
+    "_imagingcms",
+    "_imagingft",
+    "_imagingmath",
+    "_imagingmorph",
+    "_imagingtk",
+    "_webp"
+  ],
+  "images": {
+    "observation/image": {
+      "bytes": 226379,
+      "sha256": "e4e19f48afd08be1c75af9fc384464bb5e459f5ed0ad170299a47d95721ffd1e",
+      "exact_frozen_bytes": true
+    },
+    "observation/wrist_image": {
+      "bytes": 196569,
+      "sha256": "8b744114e7ce38fc82c4c3f97ea4b542c6c723153ec03279c42085acc2326712",
+      "exact_frozen_bytes": true
+    }
+  },
+  "mode": "Extracted wheel loaded under python -S from unrelated temporary directory; no simulator/model or source repository imports"
+}

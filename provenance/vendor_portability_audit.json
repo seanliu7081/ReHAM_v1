@@ -1,0 +1,239 @@
+{
+  "created_at_utc": "2026-11-05T04:07:08.574172+00:00",
+  "scope": "Vendored LIBERO/assets/data and native encoder portability; read-only checks, no simulator/model calls. Setup encoder installation was performed separately.",
+  "passed": true,
+  "checks": {
+    "all_293_vendored_source_asset_data_files_match_frozen_manifest": true,
+    "no_third_party_symlinks": true,
+    "all_third_party_files_below_100MB": true,
+    "libero_license_retained": true,
+    "local_encoder_wheel_sha256": true,
+    "all_native_libraries_match_wheel_manifest": true,
+    "all_native_rpaths_relative_origin": true,
+    "all_native_dependencies_resolve_package_or_system": true,
+    "wheel_record_integrity": true,
+    "wheel_contains_all_dependency_licenses": true,
+    "wheel_contains_pillow_license": true,
+    "wheel_contains_no_symlinks": true,
+    "setup_shell_syntax": true,
+    "setup_installs_pinned_encoder_last": true
+  },
+  "manifest_mismatches": [],
+  "symlinks": [],
+  "third_party_total_bytes": 213615402,
+  "largest_files": [
+    [
+      "third_party/LIBERO/libero/libero/assets/stable_scanned_objects/akita_black_bowl/texture.png",
+      12751242
+    ],
+    [
+      "third_party/wheels/pillow-12.3.0-cp310-cp310-linux_x86_64.whl",
+      12711384
+    ],
+    [
+      "third_party/LIBERO/libero/libero/assets/turbosquid_objects/desk_caddy/desk_caddy_texture.png",
+      11230178
+    ],
+    [
+      "third_party/LIBERO/libero/libero/assets/stable_scanned_objects/basket/texture.png",
+      11112400
+    ],
+    [
+      "third_party/LIBERO/libero/libero/assets/turbosquid_objects/red_coffee_mug/red_coffee_mug_texture.png",
+      9780486
+    ],
+    [
+      "third_party/LIBERO/libero/libero/assets/stable_scanned_objects/plate/texture.png",
+      8660937
+    ],
+    [
+      "third_party/LIBERO/libero/libero/assets/turbosquid_objects/white_yellow_mug/white_yellow_mug_texture.png",
+      8119611
+    ],
+    [
+      "third_party/LIBERO/libero/libero/assets/scenes/floor_lamp/visual/floor_lamp_vis.msh",
+      7983160
+    ],
+    [
+      "third_party/LIBERO/libero/libero/assets/scenes/kitchen_background/visual/kitchen_background_vis.msh",
+      7534528
+    ],
+    [
+      "third_party/LIBERO/libero/libero/assets/turbosquid_objects/porcelain_mug/porcelain_mug_texture.png",
+      7293802
+    ]
+  ],
+  "native_dependencies": {
+    "PIL/.libs/libtiff.so.6": {
+      "sha256_matches": true,
+      "rpath": "$ORIGIN",
+      "expected_rpath": "$ORIGIN",
+      "invalid_dependencies": []
+    },
+    "PIL/.libs/libjpeg.so.8": {
+      "sha256_matches": true,
+      "rpath": "$ORIGIN",
+      "expected_rpath": "$ORIGIN",
+      "invalid_dependencies": []
+    },
+    "PIL/.libs/libopenjp2.so.7": {
+      "sha256_matches": true,
+      "rpath": "$ORIGIN",
+      "expected_rpath": "$ORIGIN",
+      "invalid_dependencies": []
+    },
+    "PIL/.libs/libz-ng.so.2": {
+      "sha256_matches": true,
+      "rpath": "$ORIGIN",
+      "expected_rpath": "$ORIGIN",
+      "invalid_dependencies": []
+    },
+    "PIL/.libs/libxcb.so.1": {
+      "sha256_matches": true,
+      "rpath": "$ORIGIN",
+      "expected_rpath": "$ORIGIN",
+      "invalid_dependencies": []
+    },
+    "PIL/.libs/libwebp.so.7": {
+      "sha256_matches": true,
+      "rpath": "$ORIGIN",
+      "expected_rpath": "$ORIGIN",
+      "invalid_dependencies": []
+    },
+    "PIL/.libs/libzstd.so.1": {
+      "sha256_matches": true,
+      "rpath": "$ORIGIN",
+      "expected_rpath": "$ORIGIN",
+      "invalid_dependencies": []
+    },
+    "PIL/.libs/liblzma.so.5": {
+      "sha256_matches": true,
+      "rpath": "$ORIGIN",
+      "expected_rpath": "$ORIGIN",
+      "invalid_dependencies": []
+    },
+    "PIL/.libs/libLerc.so.4": {
+      "sha256_matches": true,
+      "rpath": "$ORIGIN",
+      "expected_rpath": "$ORIGIN",
+      "invalid_dependencies": []
+    },
+    "PIL/.libs/libdeflate.so.0": {
+      "sha256_matches": true,
+      "rpath": "$ORIGIN",
+      "expected_rpath": "$ORIGIN",
+      "invalid_dependencies": []
+    },
+    "PIL/.libs/libz.so.1": {
+      "sha256_matches": true,
+      "rpath": "$ORIGIN",
+      "expected_rpath": "$ORIGIN",
+      "invalid_dependencies": []
+    },
+    "PIL/.libs/libXau.so.6": {
+      "sha256_matches": true,
+      "rpath": "$ORIGIN",
+      "expected_rpath": "$ORIGIN",
+      "invalid_dependencies": []
+    },
+    "PIL/.libs/libXdmcp.so.6": {
+      "sha256_matches": true,
+      "rpath": "$ORIGIN",
+      "expected_rpath": "$ORIGIN",
+      "invalid_dependencies": []
+    },
+    "PIL/.libs/libsharpyuv.so.0": {
+      "sha256_matches": true,
+      "rpath": "$ORIGIN",
+      "expected_rpath": "$ORIGIN",
+      "invalid_dependencies": []
+    },
+    "PIL/.libs/libstdc++.so.6": {
+      "sha256_matches": true,
+      "rpath": "$ORIGIN",
+      "expected_rpath": "$ORIGIN",
+      "invalid_dependencies": []
+    },
+    "PIL/.libs/libgcc_s.so.1": {
+      "sha256_matches": true,
+      "rpath": "$ORIGIN",
+      "expected_rpath": "$ORIGIN",
+      "invalid_dependencies": []
+    },
+    "PIL/.libs/liblcms2.so.2": {
+      "sha256_matches": true,
+      "rpath": "$ORIGIN",
+      "expected_rpath": "$ORIGIN",
+      "invalid_dependencies": []
+    },
+    "PIL/.libs/libfreetype.so.6": {
+      "sha256_matches": true,
+      "rpath": "$ORIGIN",
+      "expected_rpath": "$ORIGIN",
+      "invalid_dependencies": []
+    },
+    "PIL/.libs/libpng16.so.16": {
+      "sha256_matches": true,
+      "rpath": "$ORIGIN",
+      "expected_rpath": "$ORIGIN",
+      "invalid_dependencies": []
+    },
+    "PIL/.libs/libwebpmux.so.3": {
+      "sha256_matches": true,
+      "rpath": "$ORIGIN",
+      "expected_rpath": "$ORIGIN",
+      "invalid_dependencies": []
+    },
+    "PIL/.libs/libwebpdemux.so.2": {
+      "sha256_matches": true,
+      "rpath": "$ORIGIN",
+      "expected_rpath": "$ORIGIN",
+      "invalid_dependencies": []
+    },
+    "PIL/_imaging.cpython-310-x86_64-linux-gnu.so": {
+      "sha256_matches": true,
+      "rpath": "$ORIGIN/.libs",
+      "expected_rpath": "$ORIGIN/.libs",
+      "invalid_dependencies": []
+    },
+    "PIL/_imagingcms.cpython-310-x86_64-linux-gnu.so": {
+      "sha256_matches": true,
+      "rpath": "$ORIGIN/.libs",
+      "expected_rpath": "$ORIGIN/.libs",
+      "invalid_dependencies": []
+    },
+    "PIL/_imagingft.cpython-310-x86_64-linux-gnu.so": {
+      "sha256_matches": true,
+      "rpath": "$ORIGIN/.libs",
+      "expected_rpath": "$ORIGIN/.libs",
+      "invalid_dependencies": []
+    },
+    "PIL/_imagingmath.cpython-310-x86_64-linux-gnu.so": {
+      "sha256_matches": true,
+      "rpath": "$ORIGIN/.libs",
+      "expected_rpath": "$ORIGIN/.libs",
+      "invalid_dependencies": []
+    },
+    "PIL/_imagingmorph.cpython-310-x86_64-linux-gnu.so": {
+      "sha256_matches": true,
+      "rpath": "$ORIGIN/.libs",
+      "expected_rpath": "$ORIGIN/.libs",
+      "invalid_dependencies": []
+    },
+    "PIL/_imagingtk.cpython-310-x86_64-linux-gnu.so": {
+      "sha256_matches": true,
+      "rpath": "$ORIGIN/.libs",
+      "expected_rpath": "$ORIGIN/.libs",
+      "invalid_dependencies": []
+    },
+    "PIL/_webp.cpython-310-x86_64-linux-gnu.so": {
+      "sha256_matches": true,
+      "rpath": "$ORIGIN/.libs",
+      "expected_rpath": "$ORIGIN/.libs",
+      "invalid_dependencies": []
+    }
+  },
+  "wheel_license_file_count": 24,
+  "libero_python_sha256": "ddd318ab2a023ea09d68bdd7c581d22a064d7204471fb26a736c6f91ed9d014d",
+  "wheel_sha256": "7f3adb79c4f2ae36db0a44fe7748a4cb73e6e55ddd9669a36385eb63ae961c83"
+}

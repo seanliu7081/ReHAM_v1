@@ -1,0 +1,9 @@
+# Versions from the successful harness controller environment (Python 3.12).
+numpy==2.5.3
+Pillow==12.3.0
+PyJWT==2.15.1
+cryptography==50.0.2
+opencv-python-headless==4.13.0.92
+
+cffi==2.1.1
+pycparser==3.11

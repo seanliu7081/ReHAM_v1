@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-speedup-v2-obstacle-harness-100mm"
+version = "0.1.0"
+description = "Independent frozen Agent SpeedUp v2 obstacle harness with 100 mm transit commands"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy==2.5.3",
+  "Pillow==12.3.0",
+  "PyJWT==2.15.1",
+  "cryptography==50.0.2",
+  "opencv-python-headless==4.13.0.92",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.1.1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+gpt_field = ["robot_facts_v2.json", "agent_speedup_v2_user_check.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,151 @@
+{
+  "at_utc": "2026-11-05T03:57:09.057044+00:00",
+  "passed": true,
+  "checks": {
+    "packaged_frozen_file_hashes_match": true,
+    "runtime_files_are_local_regular_files": true,
+    "only_two_path_default_files_changed": true,
+    "packaged_required_assets_present": true,
+    "every_advertised_task_has_bddl_and_initial_states": true,
+    "relocated_launcher_resolves_its_own_files": true,
+    "relocated_preflight_passes": true,
+    "relocated_preflight_has_zero_external_work": true,
+    "relocated_preflight_uses_only_copied_source_inventory": true,
+    "relocated_offline_modes_create_no_private_or_run_state": true
+  },
+  "registry_entries_checked": 21,
+  "task_data_coverage": [
+    {
+      "task": "bowl_plate",
+      "bddl": "libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+      "initial_states": "libero/libero/init_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.pruned_init",
+      "present": true
+    },
+    {
+      "task": "drawer_bowl",
+      "bddl": "libero/libero/bddl_files/libero_goal/open_the_top_drawer_and_put_the_bowl_inside.bddl",
+      "initial_states": "libero/libero/init_files/libero_goal/open_the_top_drawer_and_put_the_bowl_inside.pruned_init",
+      "present": true
+    },
+    {
+      "task": "libero_10_t0",
+      "bddl": "libero/libero/bddl_files/libero_10/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket.bddl",
+      "initial_states": "libero/libero/init_files/libero_10/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket.pruned_init",
+      "present": true
+    },
+    {
+      "task": "libero_10_t1",
+      "bddl": "libero/libero/bddl_files/libero_10/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket.bddl",
+      "initial_states": "libero/libero/init_files/libero_10/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket.pruned_init",
+      "present": true
+    },
+    {
+      "task": "libero_10_t2",
+      "bddl": "libero/libero/bddl_files/libero_10/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it.bddl",
+      "initial_states": "libero/libero/init_files/libero_10/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it.pruned_init",
+      "present": true
+    },
+    {
+      "task": "libero_10_t3",
+      "bddl": "libero/libero/bddl_files/libero_10/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.bddl",
+      "initial_states": "libero/libero/init_files/libero_10/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init",
+      "present": true
+    },
+    {
+      "task": "libero_10_t4",
+      "bddl": "libero/libero/bddl_files/libero_10/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate.bddl",
+      "initial_states": "libero/libero/init_files/libero_10/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate.pruned_init",
+      "present": true
+    },
+    {
+      "task": "libero_10_t5",
+      "bddl": "libero/libero/bddl_files/libero_10/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy.bddl",
+      "initial_states": "libero/libero/init_files/libero_10/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy.pruned_init",
+      "present": true
+    },
+    {
+      "task": "libero_10_t6",
+      "bddl": "libero/libero/bddl_files/libero_10/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate.bddl",
+      "initial_states": "libero/libero/init_files/libero_10/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate.pruned_init",
+      "present": true
+    },
+    {
+      "task": "libero_10_t7",
+      "bddl": "libero/libero/bddl_files/libero_10/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket.bddl",
+      "initial_states": "libero/libero/init_files/libero_10/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket.pruned_init",
+      "present": true
+    },
+    {
+      "task": "libero_10_t8",
+      "bddl": "libero/libero/bddl_files/libero_10/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove.bddl",
+      "initial_states": "libero/libero/init_files/libero_10/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove.pruned_init",
+      "present": true
+    },
+    {
+      "task": "libero_10_t9",
+      "bddl": "libero/libero/bddl_files/libero_10/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it.bddl",
+      "initial_states": "libero/libero/init_files/libero_10/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it.pruned_init",
+      "present": true
+    },
+    {
+      "task": "libero_goal_g0",
+      "bddl": "libero/libero/bddl_files/libero_goal/open_the_middle_drawer_of_the_cabinet.bddl",
+      "initial_states": "libero/libero/init_files/libero_goal/open_the_middle_drawer_of_the_cabinet.pruned_init",
+      "present": true
+    },
+    {
+      "task": "libero_goal_g1",
+      "bddl": "libero/libero/bddl_files/libero_goal/put_the_bowl_on_the_stove.bddl",
+      "initial_states": "libero/libero/init_files/libero_goal/put_the_bowl_on_the_stove.pruned_init",
+      "present": true
+    },
+    {
+      "task": "libero_goal_g2",
+      "bddl": "libero/libero/bddl_files/libero_goal/put_the_wine_bottle_on_top_of_the_cabinet.bddl",
+      "initial_states": "libero/libero/init_files/libero_goal/put_the_wine_bottle_on_top_of_the_cabinet.pruned_init",
+      "present": true
+    },
+    {
+      "task": "libero_goal_g4",
+      "bddl": "libero/libero/bddl_files/libero_goal/put_the_bowl_on_top_of_the_cabinet.bddl",
+      "initial_states": "libero/libero/init_files/libero_goal/put_the_bowl_on_top_of_the_cabinet.pruned_init",
+      "present": true
+    },
+    {
+      "task": "libero_goal_g5",
+      "bddl": "libero/libero/bddl_files/libero_goal/push_the_plate_to_the_front_of_the_stove.bddl",
+      "initial_states": "libero/libero/init_files/libero_goal/push_the_plate_to_the_front_of_the_stove.pruned_init",
+      "present": true
+    },
+    {
+      "task": "libero_goal_g6",
+      "bddl": "libero/libero/bddl_files/libero_goal/put_the_cream_cheese_in_the_bowl.bddl",
+      "initial_states": "libero/libero/init_files/libero_goal/put_the_cream_cheese_in_the_bowl.pruned_init",
+      "present": true
+    },
+    {
+      "task": "libero_goal_g7",
+      "bddl": "libero/libero/bddl_files/libero_goal/turn_on_the_stove.bddl",
+      "initial_states": "libero/libero/init_files/libero_goal/turn_on_the_stove.pruned_init",
+      "present": true
+    },
+    {
+      "task": "libero_goal_g8",
+      "bddl": "libero/libero/bddl_files/libero_goal/put_the_bowl_on_the_plate.bddl",
+      "initial_states": "libero/libero/init_files/libero_goal/put_the_bowl_on_the_plate.pruned_init",
+      "present": true
+    },
+    {
+      "task": "libero_goal_g9",
+      "bddl": "libero/libero/bddl_files/libero_goal/put_the_wine_bottle_on_the_rack.bddl",
+      "initial_states": "libero/libero/init_files/libero_goal/put_the_wine_bottle_on_the_rack.pruned_init",
+      "present": true
+    }
+  ],
+  "python_files": 117,
+  "frozen_runtime_files": 119,
+  "model_calls": 0,
+  "simulator_calls": 0,
+  "audit_correction": "Initial task-data check incorrectly applied LIBERO10 scene-prefixed filenames to Goal/Spatial. Official Goal/Spatial names omit the scene prefix; initial report retained. No runtime or vendor changes.",
+  "scope": "Copied runtime, task inputs and vendor BDDL/source into a temporary directory containing spaces, invoked from /tmp with an unrelated inherited PYTHONPATH. No original project code, simulator, credentials, or recorded requests are required for offline commands. Simulator vendor closure is audited separately."
+}

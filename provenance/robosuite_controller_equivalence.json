@@ -1,0 +1,43 @@
+{
+  "matched": true,
+  "baseline_has_private_macros": false,
+  "new_environment_has_private_macros": false,
+  "files": {
+    "utils/control_utils.py": {
+      "baseline_sha256": "1d0f1a063894b1e8289339e223665e14e8aec492c31e9e00f42edea8dc735f43",
+      "packaged_environment_sha256": "1d0f1a063894b1e8289339e223665e14e8aec492c31e9e00f42edea8dc735f43",
+      "matched": true
+    },
+    "controllers/osc.py": {
+      "baseline_sha256": "cfa62a0e719bc53ef0c701efa66f7b3e2272d4fca2150ec73c05bb145eba85cb",
+      "packaged_environment_sha256": "cfa62a0e719bc53ef0c701efa66f7b3e2272d4fca2150ec73c05bb145eba85cb",
+      "matched": true
+    },
+    "controllers/config/osc_pose.json": {
+      "baseline_sha256": "07f3a8b41d3eecc8a36700a85bd8207ee3fbc36eb73f6a2248340c96770d1e45",
+      "packaged_environment_sha256": "07f3a8b41d3eecc8a36700a85bd8207ee3fbc36eb73f6a2248340c96770d1e45",
+      "matched": true
+    },
+    "models/grippers/panda_gripper.py": {
+      "baseline_sha256": "a3760a8fc4599fa6f79914304b82466f3c1bda1a945943ca693bb57f00dc59eb",
+      "packaged_environment_sha256": "a3760a8fc4599fa6f79914304b82466f3c1bda1a945943ca693bb57f00dc59eb",
+      "matched": true
+    },
+    "models/assets/grippers/panda_gripper.xml": {
+      "baseline_sha256": "d9d68123909d6910488310d0fae4e358ed4ac831c6d0957f3e30893a5412baac",
+      "packaged_environment_sha256": "d9d68123909d6910488310d0fae4e358ed4ac831c6d0957f3e30893a5412baac",
+      "matched": true
+    },
+    "models/assets/robots/panda/robot.xml": {
+      "baseline_sha256": "263c0f9abacbc8686027ec5545bee144481cbcf5cc74aa421cbe3227030cd95e",
+      "packaged_environment_sha256": "263c0f9abacbc8686027ec5545bee144481cbcf5cc74aa421cbe3227030cd95e",
+      "matched": true
+    },
+    "macros.py": {
+      "baseline_sha256": "85041caa914fbee7c9976e610ef8e0e76036af796ea65f07abb45c57962c6b25",
+      "packaged_environment_sha256": "85041caa914fbee7c9976e610ef8e0e76036af796ea65f07abb45c57962c6b25",
+      "matched": true
+    }
+  },
+  "note": "Read-only package-source comparison. No simulator or model calls."
+}
