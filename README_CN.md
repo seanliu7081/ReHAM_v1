@@ -9,18 +9,23 @@ LIBERO10-Collision、ReHAM Dynamic 和 RoboLab 共用 [ReHAMSession](src/reham/a
 
 ```mermaid
 flowchart TB
-    Env["Benchmark Adapter<br/>任务、观测、时钟、预算"] --> Session["ReHAMSession"]
-    Env --> Score["独立评测和终止记录"]
-    Session -->|同步观测| World["Perception 和 World Model"]
-    Session -->|任务和预算| Agent["Agent"]
-    World -->|场景证据| Agent
-    World -->|几何与运动| Trace["TRACE Planner"]
-    Agent <-->|动作与反馈| Engine["Execution Engine"]
-    Trace <-->|请求与证书| Engine
-    Engine <-->|逐拍准入与回执| Robot["Robot Adapter<br/>标定、几何、驱动预测"]
-    Robot -->|原生命令| Env
-    classDef shared fill:#e5f3ef,stroke:#358477,color:#15483c
-    class Session,World,Agent,Trace,Engine shared
+    Bench["评测环境<br/>LIBERO10-Collision · ReHAM Dynamic · RoboLab-120"]
+
+    subgraph Core["共享核心 (ReHAMSession)"]
+        direction LR
+        World["感知与世界模型"] --> Agent["Agent<br/>(统一策略)"]
+        Agent --> Engine["TRACE 规划与<br/>执行引擎"]
+        World -.->|几何与运动| Engine
+    end
+
+    Robot["机器人适配层<br/>Panda (20 Hz) · DROID (15 Hz)"]
+
+    Bench -->|观测| World
+    Engine -->|逐拍指令| Robot
+    Robot -->|动作| Bench
+
+    classDef core fill:#e5f3ef,stroke:#358477,color:#15483c
+    class World,Agent,Engine core
 ```
 
 例如，暂停模型等待的环境仍可在控制过程中发现移动目标。启用时间补偿的环境中，已确认静止的目标可以走静态路径。两种行为由同一份观测和预测规则决定。

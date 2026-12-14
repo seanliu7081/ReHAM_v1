@@ -9,18 +9,23 @@ LIBERO10-Collision, ReHAM Dynamic, and RoboLab share a single unified runtime bu
 
 ```mermaid
 flowchart TB
-    Env["Benchmark Adapter<br/>Tasks, observations, clock, budget"] --> Session["ReHAMSession"]
-    Env --> Score["Independent evaluation & termination logs"]
-    Session -->|Synchronized observations| World["Perception & World Model"]
-    Session -->|Task & budget| Agent["Agent"]
-    World -->|Scene evidence| Agent
-    World -->|Geometry & motion| Trace["TRACE Planner"]
-    Agent <-->|Actions & feedback| Engine["Execution Engine"]
-    Trace <-->|Requests & certificates| Engine
-    Engine <-->|Per-tick admission & receipts| Robot["Robot Adapter<br/>Calibration, geometry, drive prediction"]
-    Robot -->|Native commands| Env
-    classDef shared fill:#e5f3ef,stroke:#358477,color:#15483c
-    class Session,World,Agent,Trace,Engine shared
+    Bench["Benchmarks<br/>LIBERO10-Collision · ReHAM Dynamic · RoboLab-120"]
+
+    subgraph Core["Shared Core (ReHAMSession)"]
+        direction LR
+        World["Perception &<br/>World Model"] --> Agent["Agent<br/>(Policy)"]
+        Agent --> Engine["TRACE Planner &<br/>Execution Engine"]
+        World -.->|Geometry & motion| Engine
+    end
+
+    Robot["Robot Adapter<br/>Panda (20 Hz) · DROID (15 Hz)"]
+
+    Bench -->|Observations| World
+    Engine -->|Step commands| Robot
+    Robot -->|Actions| Bench
+
+    classDef core fill:#e5f3ef,stroke:#358477,color:#15483c
+    class World,Agent,Engine core
 ```
 
 For example, an environment that pauses simulation while waiting for the model can still detect moving targets during closed-loop execution, and a time-compensated environment can still take the static path once a target is confirmed stationary. Both behaviors are governed by the exact same observation and motion-prediction rules.
