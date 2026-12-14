@@ -1,2 +1,0 @@
-# Preserve frozen source, task, and fixture bytes across Git checkouts.
-* -text

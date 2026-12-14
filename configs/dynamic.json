@@ -1,0 +1,9 @@
+{
+  "benchmark": "reham_dyna",
+  "robot": "panda",
+  "simulator": "mujoco",
+  "clock": {"owner": "policy", "wait_rate": 1.0},
+  "control_hz": 20,
+  "terminal_observation_steps": 10,
+  "defaults": {"suite": "reham_dyna", "init": 0, "max-calls": 8, "max-wall": 900}
+}

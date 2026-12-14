@@ -1,0 +1,10 @@
+[
+  {
+    "s": "exec",
+    "why": "Lift the wooden block, cross above the blue rim, release and withdraw.",
+    "meas": ["wood: external 242,236", "box: external 183,312"],
+    "ops": ["T @wood+0,0,0.060 down0 obj=wood", "C d 0,0,-0.070 keep obj=wood", "close obj=wood", "C d 0,0,0.075 keep obj=wood", "C d 0,0,0.040 keep obj=wood", "T @box+0,0,0.090 down0 obj=box", "C d 0,0,-0.050 keep obj=box", "open obj=box", "C d 0,0,0.070 keep obj=box @rel"],
+    "boxes": null
+  },
+  {"s":"done", "why":"Release checkpoint complete.", "meas":[], "ops":[], "boxes":null}
+]

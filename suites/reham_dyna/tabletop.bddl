@@ -1,0 +1,8 @@
+(define (problem LIBERO_Tabletop_Manipulation)
+  (:domain robosuite)
+  (:language Move the wooden block)
+  (:fixtures main_table - table)
+  (:objects)
+  (:init)
+  (:goal (And))
+)

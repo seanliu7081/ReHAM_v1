@@ -1,0 +1,10 @@
+[
+  {
+    "s": "exec",
+    "why": "Grasp the moving wooden block, lift above the belt, release over the green pad and withdraw.",
+    "meas": ["wood: external 185,303", "pad: external 242,249"],
+    "ops": ["T @wood+0,0,0.060 down0 obj=wood", "C d 0,0,-0.070 keep obj=wood", "close obj=wood", "C d 0,0,0.075 keep obj=wood", "C d 0,0,0.040 keep obj=wood", "T @pad+0,0,0.090 down0 obj=pad", "C d 0,0,-0.050 keep obj=pad", "open obj=pad", "C d 0,0,0.070 keep obj=pad @rel"],
+    "boxes": null
+  },
+  {"s":"done", "why":"Release checkpoint complete.", "meas":[], "ops":[], "boxes":null}
+]

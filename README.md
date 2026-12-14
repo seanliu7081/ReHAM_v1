@@ -1,150 +1,108 @@
-# Agent SpeedUp v2 — obstacle harness, 100 mm transit
+# ReHAM
 
-An independent extraction of the obstacle-map harness used in the recorded
-`agent_speedup_v2_uc71_can_obstacle_transit100_t04_20261103_001` experiment.
-It includes the required runtime, the original T04 can-obstacle scene, a pinned
-LIBERO source/assets subset, installation scripts, and offline validation.
-It does not import code or load scene assets from the original `gpt_field` checkout.
+LIBERO10-Collision、ReHAM Dynamic 和 RoboLab 共用 [ReHAMSession](src/reham/agent/session.py)。三个启动命令选择不同的仿真器、任务和硬件接口。提示词、动作语义、运动证据、TRACE 搜索与认证、抓放和恢复规则在共享核心中定义一次。
 
-## Install
-
-Linux x86_64, Python **3.12** for the controller, Python **3.10** for physics,
-FFmpeg, and working EGL/OpenGL libraries are required. NVIDIA GPU rendering
-requires an installed driver. The Python environments are created inside this folder.
-
-```bash
-./setup.sh
-# If Python is installed at a custom location:
-./setup.sh --python-controller /path/to/python3.12 --python-sim /path/to/python3.10
+```mermaid
+flowchart TB
+    Env["Benchmark Adapter<br/>任务、观测、时钟、预算"] --> Session["ReHAMSession"]
+    Env --> Score["独立评测和终止记录"]
+    Session -->|同步观测| World["Perception 和 World Model"]
+    Session -->|任务和预算| Agent["Agent"]
+    World -->|场景证据| Agent
+    World -->|几何与运动| Trace["TRACE Planner"]
+    Agent <-->|动作与反馈| Engine["Execution Engine"]
+    Trace <-->|请求与证书| Engine
+    Engine <-->|逐拍准入与回执| Robot["Robot Adapter<br/>标定、几何、驱动预测"]
+    Robot -->|原生命令| Env
+    classDef shared fill:#e5f3ef,stroke:#358477,color:#15483c
+    class Session,World,Agent,Trace,Engine shared
 ```
 
-The simulator uses MuJoCo 3.2.6 and robosuite 1.4.1. The included LIBERO checkout
-is pinned by file hashes because the original checkout had no Git metadata.
-No demonstrations, model weights, or training datasets are required. See
-`THIRD_PARTY_NOTICES.txt` for provenance and licenses.
+例如，暂停模型等待的环境仍可在控制过程中发现移动目标。启用时间补偿的环境中，已确认静止的目标可以走静态路径。两种行为由同一份观测和预测规则决定。
 
-Setup also installs a small bundled **CPython 3.10 / Linux x86_64 Pillow wheel**
-with the original zlib-ng encoder and its licenses. The standard PyPI wheel
-produces identical pixels but different PNG bytes; the bundled encoder preserves
-the original strict reset hash. Its native-library paths are relative to the wheel.
+查阅[验收结果](docs/VALIDATION.md)可看到四项交叉实验、固定回复仿真、动态任务配对和在线评测的范围。[系统边界](docs/ARCHITECTURE.md)说明新增环境或机器人时应提供的接口。
 
-## Run
+## 快速检查
 
-Sign in once using your ChatGPT subscription:
+从仓库根目录运行。顶层入口只用 Python 标准库，会调用相应的模拟器解释器。
 
 ```bash
-./login.sh login
+python3 run.py libero --check
+python3 run.py dynamic --check
+python3 run.py robolab --check
+python3 run.py dynamic --dry-run --task belt_pick --init 0
 ```
 
-For a remote host, forward the printed loopback port to your browser. Credentials
-stay in the ignored `.private/chatgpt_plan/` directory. An existing compatible
-credential store can instead be passed with `--store-dir /path/to/private/store`.
-No API key is used, and there is no API-key fallback.
+`--check` 检查本地依赖、资源和控制频率，输出策略摘要。`optional_compiler` 单独报告 Numba 和 coverage 版本及导入结果。无法导入时，近场和编译加速部分使用参考路径。实际是否启用 CUDA 近场请查 `trace_warmup.gpu_near`。`--dry-run` 只打印最终命令。这两个操作均不会启动仿真或发送模型请求。更多选项见 `python3 run.py <profile> --help`。
 
-Run the exact can-obstacle task with one command:
+| 环境入口 | 任务 | 物理设备和相机 | 默认时钟和收尾 |
+| --- | --- | --- | --- |
+| [libero](configs/libero.json) | LIBERO10-Collision t00 至 t09 | Panda 20 Hz，绝对 OSC，外部和腕部 | 模型等待时暂停，结尾 10 步受检静置 |
+| [dynamic](configs/dynamic.json) | ReHAM Dynamic | Panda 20 Hz，绝对 OSC，外部和腕部 | 按推理、感知和规划耗时推进，结尾 10 步受检静置 |
+| [robolab](configs/robolab.json) | RoboLab-120 | DROID 15 Hz，补偿关节 PD，左右外部和腕部 | 官方主线程锁步，单独计算宿主收尾 |
+
+三者使用同一份 [Policy](src/reham/agent/policy.py)。先前的 Fast、Dyna 修复版和 RoboLab C（full + F7/F8/F9）仅用于历史对照。[架构说明](docs/ARCHITECTURE.md) 解释了什么决定动态预测、何时可以切换候选以及如何核对同一份策略。
+
+## 用固定回复运行
+
+以下示例需要真实模拟器和相应 GPU。输入文件只固定模型回复，感知、规划和执行仍根据实时观测运行。回放耗尽会结束请求，绝不会回退到在线模型。
 
 ```bash
-./run.sh --task t04_can_obstacle --gpu 0
+python3 run.py libero --task t00 --episode 0 --gpu 0 \
+    --replay-responses tests/fixtures/one_system/wait.jsonl
+python3 run.py dynamic --task belt_place --init 0 --gpu 0 --sim-model-latency 0.2 \
+    --replay-responses tests/fixtures/manipulation/dynamic_seated.jsonl
+python3 run.py robolab --task-dirs benchmark --task BlockStackingOrderAgnosticTask \
+    --device cuda:0 --video-mode none --replay-responses tests/fixtures/manipulation/robolab.jsonl
 ```
 
-Choose another task through the same flag:
+- 第一条只等待一拍再请求完成。后两条演练一次局部抓放，随后按脚本报告 `blocked`。这些样例的目的、证据和已知局限见 [验证报告](docs/VALIDATION.md)。
+- 统一动作格式为 JSON 数组或 JSONL，每条含 `s`、`why`、`meas`、`ops`、`boxes`。所有环境均支持同轮测量与执行、单独测量、视觉检查点、返修和完成复核。使用提示词列出的视图名。历史日志转换工具只在 [offline](src/reham/offline) 中使用。
+- Panda 的 `--gpu` 采用物理 PCI 顺序，进程内部使用 CUDA 0。RoboLab 沿用 Isaac Lab 设备参数。物理等待补偿会受到运行负载影响。固定的模拟推理时延不能代替线上模型时延。
+
+## 运行在线策略
+
+移除 `--replay-responses` 后会发送真实模型请求。支持 `OPENAI_API_KEY` 或项目的 ChatGPT 授权。默认授权目录为 `~/.config/reham/chatgpt_plan`，也可指定 `REHAM_AUTH_STORE`。授权工具为 `scripts/chatgpt_login.py`。仓库不含凭据。
 
 ```bash
-./run.sh --list-tasks
-./run.sh --task libero_10_t2 --gpu 0
-./run.sh --task drawer_bowl --gpu 0
-./run.sh --task bowl_plate --gpu 0
+python3 run.py libero --task t00 --episode 0 --gpu 0
+python3 run.py dynamic --task belt_pick --init 0 --gpu 0
+python3 run.py robolab --task-dirs benchmark --task JugsOnShelfTask --device cuda:0
 ```
 
-`t04` is an alias for `t04_can_obstacle`. `libero_10_t4` selects the original
-official scene **without the added can**. The package includes all ten LIBERO-10
-tasks, all ten LIBERO-Goal tasks, and LIBERO-Spatial task 0 (`bowl_plate`).
+Panda 用 `--out` 设置输出目录。RoboLab 用 `--output-folder-name`，默认 headless、seed 0、default 指令，每次一个环境，每任务一局。查看每局的 `events.jsonl` 和 `steps.jsonl` 可核对策略、相机、预算和逐步控制回执。Panda 汇总写入 `summary.json`，RoboLab 官方汇总写入 `episode_results.jsonl`。策略提交完成、环境终止和官方成功是独立字段。
 
-Each launch creates a fresh directory under `runs/`. To name it yourself:
+## 离线回归
 
 ```bash
-./run.sh --task t04_can_obstacle --gpu 0 --output runs/my_t04_test
+python3 scripts/test.py --mesa
+python3 scripts/test.py --gpu 0 --mesa
 ```
 
-The output contains `review/` for the initial plan, `trial/` for the episode,
-`runner.log`, and `launch.json`. Existing output directories are refused.
-Press **Ctrl-C** to request a stop, or create the printed
-`trial/operator_stop.request.json` file. No episode is automatically restarted.
+默认禁用 CUDA。用 `--only panda` 运行共用核心、场景、TRACE 和 Panda 测试，用 `--only droid` 运行关节驱动和宿主测试。`--mesa` 增加三条基于 OSMesa 的 MuJoCo 控制烟测，使用空分割候选。真实 SAM、GPU 规划和官方宿主回放单独验证。详见 [验收矩阵与复现步骤](docs/VALIDATION.md)。
 
-Default episode index is 0. The custom can scene contains only that initial
-state. Other official initial states require an explicit independently recorded
-`--expected-initial-observation-sha256`; the launcher refuses an unverified reset.
+## 运行环境
 
-## What this version preserves
+本机已用被 Git 忽略的链接接好外部资源。源代码不需要三个旧算法仓库，完整复制时需另外提供模拟器、模型和相应依赖。这里采用源码检出目录运行，`pyproject.toml` 只声明 Python 包的基础依赖，模拟器和数据单独准备。
 
-- GPT-6 Astra, **high** reasoning, ChatGPT subscription transport.
-- One model-generated initial plan, automatically approved as in the reference run.
-- Persistent execution history and model-estimated reusable obstacle maps.
-- Default local routing for transit moves; **0.10 m translation command cap**,
-  **0.50 m target envelope**, **0.005 m contact command cap**.
-- The native OSC controller with the matching 100 mm translation scale.
-- Two upright 512×512 RGB views, measured robot state/joints, synchronized camera
-  calibration, and fixed robot geometry.
-- Seed 7, ten reset-settling steps, raw LIBERO task completion, record-only
-  collision monitoring, and no whole-episode call/action/time cap.
-- Planning video and 180-second request deadlines. Inference pauses simulation.
-
-The 100 mm value is a controller command limit, not a promise that each action
-travels 100 mm. Obstacle routing uses the model's estimated map; it is not a
-collision-free guarantee. The reference run recorded contacts.
-
-## Validate without live GPT calls
-
-The preflight performs no credential reads, network requests, or simulation:
+如果本机已有配置好的 ReHAM 副本，可以在新检出目录执行以下命令。脚本解析并直接链接外部资源，不链接旧副本的源码。
 
 ```bash
-./run.sh --task t04_can_obstacle --preflight
-./run.sh --task t04_can_obstacle --show-command
+python3 scripts/link_runtime.py --from-checkout /path/to/configured/ReHAM_v1
 ```
 
-Check the frozen prompts, response schemas, control constants, and task inputs:
+也可逐项配置。脚本接受部分参数，已有不同目标时会停止并保留原文件。
 
 ```bash
-PYTHONPATH=src .venv/bin/python validation/replay_baseline.py contracts \
-  --output validation/results/my_contract_check.json
+python3 scripts/link_runtime.py \
+  --panda-env /path/to/panda-venv --droid-env /path/to/droid-venv \
+  --libero /path/to/LIBERO --collision /path/to/Libero10-Collision \
+  --robolab /path/to/RoboLab --sam3 /path/to/sam3 \
+  --checkpoint /path/to/sam3.1_multiplex.pt
 ```
 
-The simulator replay uses saved model responses and the extracted policy. It
-has no live model calls and is diagnostic only:
+- Panda 环境为 Python 3.10、MuJoCo 3.2.6、robosuite 1.4.1、PyTorch 2.10.0+cu128、Triton 3.6.0。使用适配过的 LIBERO 和 Libero10-Collision 数据。
+- DROID 环境为 Python 3.12、Isaac Sim 6.0.1.0、Isaac Lab 3.0.0b2.post1、PyTorch 2.11.0+cu128。需要已配置的 RoboLab 环境与其场景资产。
+- 支持用 `REHAM_PANDA_PYTHON`、`REHAM_DROID_PYTHON` 指定解释器绝对路径，用 `REHAM_SAM3_CHECKPOINT` 指定 SAM 3.1 权重。DROID 使用的预计算几何随仓库保存。
 
-```bash
-MUJOCO_GL=egl MUJOCO_EGL_DEVICE_ID=0 PYTHONPATH=src \
-  .venv/bin/python validation/replay_baseline.py replay \
-  --output validation/results/my_replay.json
-```
-
-Use a fresh report path for each validation. The compact fixture is used only by
-the validator, never by `run.sh` or the live policy. Validation results and the
-exact tested commands are recorded in `validation/VERIFICATION.md`.
-
-## Performance reference
-
-The historical T04 can-obstacle run reached raw LIBERO success with **549 control
-actions** and **14 model calls** (one initial plan plus 13 execution calls).
-Control time excluding video was **287.321 seconds**. The separate initial
-planning call took **17.484 seconds**, giving **304.805 seconds** for control
-plus initial model planning. Startup/reset and video overhead are outside that
-combined figure.
-
-This package preserves the tested algorithm and verifies recorded behavior.
-A fresh model episode is stochastic: exact latency, action count, call count,
-and success are not guaranteed to repeat. A deterministic saved-response replay
-is not a fresh performance benchmark or an estimated success rate.
-
-## Repository contents
-
-- `src/gpt_field/`, `scripts/`: runtime dependency closure, launcher, and login helper.
-- `tasks/t04_can_obstacle/`: exact custom scene and reset inputs.
-- `third_party/LIBERO/`: required simulator code, assets, task descriptions, and initial states.
-- `validation/`, `tests/`: offline contracts, fixed-response replay, and launcher checks.
-- `provenance/`: original/package hashes and the two default-path portability edits.
-
-Virtual environments, credentials, generated runs, and raw validation outputs
-are ignored by Git. Some older module names remain because the frozen runner
-imports their lifecycle/control helpers; they are required dependencies rather
-than additional benchmark implementations exposed by this launcher.
+来源、资产许可、适配边界和已验证范围见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。

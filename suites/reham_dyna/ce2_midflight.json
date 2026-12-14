@@ -1,0 +1,4 @@
+[
+  {"s":"exec","why":"Hover at the measured blue container, preserving its material waypoint.","meas":["box: external 34,312"],"ops":["T @box+0,0,0.100 down0 obj=box"],"boxes":null},
+  {"s":"done","why":"The hover command has ended.","meas":[],"ops":[],"boxes":null}
+]

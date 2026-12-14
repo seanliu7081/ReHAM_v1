@@ -1,0 +1,11 @@
+{
+  "task": "ce3_elbow_crossing",
+  "init": 0,
+  "language": "Move the hand by 0.05 m forward, 0.32 m left and 0.06 m down in world coordinates while keeping its orientation.",
+  "goal": "Reach the requested displacement within 1 cm and 0.05 rad and hold for ten measured control endpoints.",
+  "offset_xyz_m": [0.05, 0.32, -0.06],
+  "half_m": [0.025, 0.023, 0.024],
+  "center_m": [-0.9024, 0.2701, 1.5642],
+  "velocity_m_s": [0.4854790825747953, -0.11962466460699121, 0],
+  "seed": 7
+}

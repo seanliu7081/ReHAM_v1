@@ -1,0 +1,10 @@
+[
+  {
+    "s": "exec",
+    "why": "Lift the wooden block, cross above the marked rotating rim, release and withdraw.",
+    "meas": ["wood: external 190,229", "slot: external 266,332"],
+    "ops": ["T @wood+0,0,0.060 down0 obj=wood", "C d 0,0,-0.070 keep obj=wood", "close obj=wood", "C d 0,0,0.075 keep obj=wood", "C d 0,0,0.040 keep obj=wood", "T @slot+0,0,0.090 down0 obj=slot", "C d 0,0,-0.050 keep obj=slot", "open obj=slot", "C d 0,0,0.070 keep obj=slot @rel"],
+    "boxes": null
+  },
+  {"s":"done", "why":"Release checkpoint complete.", "meas":[], "ops":[], "boxes":null}
+]

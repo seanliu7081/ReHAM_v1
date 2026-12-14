@@ -1,0 +1,10 @@
+[
+  {
+    "s": "exec",
+    "why": "Move the open gripper above the center of the blue box and hold.",
+    "meas": ["box: external 34,312"],
+    "ops": ["T @box+0.012,0,0.090 down0 obj=box"],
+    "boxes": null
+  },
+  {"s": "done", "why": "The requested waypoint was executed.", "meas": [], "ops": [], "boxes": null}
+]

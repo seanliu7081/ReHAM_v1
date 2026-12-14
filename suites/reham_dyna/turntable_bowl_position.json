@@ -1,0 +1,4 @@
+[
+  {"s":"exec","why":"Move the open gripper vertically above the center of the round bowl.","meas":["target: external 266,332"],"ops":["T @target+0,0,0.100 down0"],"boxes":null},
+  {"s":"done","why":"The round bowl approach was checked.","meas":[],"ops":[],"boxes":null}
+]

@@ -1,0 +1,9 @@
+{
+  "benchmark": "robolab120",
+  "robot": "droid",
+  "simulator": "isaaclab",
+  "clock": {"owner": "host", "wait_rate": 0.0},
+  "control_hz": 15,
+  "terminal_observation_steps": 0,
+  "defaults": {"num-runs": 1, "seed": 0, "instruction-type": "default", "headless": true}
+}

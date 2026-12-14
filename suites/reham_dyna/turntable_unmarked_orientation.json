@@ -1,0 +1,4 @@
+[
+  {"s":"exec","why":"Align the open gripper to the specified material orientation above the target.","meas":["target: external 266,332"],"ops":["T @target+0,0,0.100 q=0,1,0,0"],"boxes":null},
+  {"s":"done","why":"The requested orientation could not be confirmed visually.","meas":[],"ops":[],"boxes":null}
+]
