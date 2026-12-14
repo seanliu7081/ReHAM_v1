@@ -1,30 +1,35 @@
 # ReHAM
 
-LIBERO10-Collision、ReHAM Dynamic 和 RoboLab 共用 [ReHAMSession](src/reham/agent/session.py)。三个启动命令选择不同的仿真器、任务和硬件接口。提示词、动作语义、运动证据、TRACE 搜索与认证、抓放和恢复规则在共享核心中定义一次。
+<p align="left">
+  <a href="README.md"><img src="https://img.shields.io/badge/Language-English-2ea44f?style=for-the-badge" alt="English"></a>
+  <a href="README_CN.md"><img src="https://img.shields.io/badge/语言-中文%20(CN)-informational?style=for-the-badge" alt="中文"></a>
+</p>
+
+LIBERO10-Collision, ReHAM Dynamic, and RoboLab share a single unified runtime built around [ReHAMSession](src/reham/agent/session.py). The three launch profiles only switch the simulator, task suite, and robot hardware interface; prompts, action semantics, motion evidence, TRACE search and certification, manipulation primitives, and recovery rules are all defined once in the shared core.
 
 ```mermaid
 flowchart TB
-    Env["Benchmark Adapter<br/>任务、观测、时钟、预算"] --> Session["ReHAMSession"]
-    Env --> Score["独立评测和终止记录"]
-    Session -->|同步观测| World["Perception 和 World Model"]
-    Session -->|任务和预算| Agent["Agent"]
-    World -->|场景证据| Agent
-    World -->|几何与运动| Trace["TRACE Planner"]
-    Agent <-->|动作与反馈| Engine["Execution Engine"]
-    Trace <-->|请求与证书| Engine
-    Engine <-->|逐拍准入与回执| Robot["Robot Adapter<br/>标定、几何、驱动预测"]
-    Robot -->|原生命令| Env
+    Env["Benchmark Adapter<br/>Tasks, observations, clock, budget"] --> Session["ReHAMSession"]
+    Env --> Score["Independent evaluation & termination logs"]
+    Session -->|Synchronized observations| World["Perception & World Model"]
+    Session -->|Task & budget| Agent["Agent"]
+    World -->|Scene evidence| Agent
+    World -->|Geometry & motion| Trace["TRACE Planner"]
+    Agent <-->|Actions & feedback| Engine["Execution Engine"]
+    Trace <-->|Requests & certificates| Engine
+    Engine <-->|Per-tick admission & receipts| Robot["Robot Adapter<br/>Calibration, geometry, drive prediction"]
+    Robot -->|Native commands| Env
     classDef shared fill:#e5f3ef,stroke:#358477,color:#15483c
     class Session,World,Agent,Trace,Engine shared
 ```
 
-例如，暂停模型等待的环境仍可在控制过程中发现移动目标。启用时间补偿的环境中，已确认静止的目标可以走静态路径。两种行为由同一份观测和预测规则决定。
+For example, an environment that pauses simulation while waiting for the model can still detect moving targets during closed-loop execution, and a time-compensated environment can still take the static path once a target is confirmed stationary. Both behaviors are governed by the exact same observation and motion-prediction rules.
 
-查阅[验收结果](docs/VALIDATION.md)可看到四项交叉实验、固定回复仿真、动态任务配对和在线评测的范围。[系统边界](docs/ARCHITECTURE.md)说明新增环境或机器人时应提供的接口。
+See [Validation Results](docs/VALIDATION.md) for the scope of the four cross-validation experiments, replayed-response simulations, paired dynamic benchmarks, and live online evaluations. See [System Architecture](docs/ARCHITECTURE.md) for the adapter contracts required to integrate a new environment or robot.
 
-## 快速检查
+## Quick Check
 
-从仓库根目录运行。顶层入口只用 Python 标准库，会调用相应的模拟器解释器。
+Run from the repository root. The top-level launcher uses only the Python standard library and dispatches to the corresponding simulator interpreter.
 
 ```bash
 python3 run.py libero --check
@@ -33,19 +38,19 @@ python3 run.py robolab --check
 python3 run.py dynamic --dry-run --task belt_pick --init 0
 ```
 
-`--check` 检查本地依赖、资源和控制频率，输出策略摘要。`optional_compiler` 单独报告 Numba 和 coverage 版本及导入结果。无法导入时，近场和编译加速部分使用参考路径。实际是否启用 CUDA 近场请查 `trace_warmup.gpu_near`。`--dry-run` 只打印最终命令。这两个操作均不会启动仿真或发送模型请求。更多选项见 `python3 run.py <profile> --help`。
+`--check` verifies local dependencies, assets, and control rates, then prints a policy summary. `optional_compiler` separately reports Numba and coverage versions and import status; when unavailable, near-field and compiled-acceleration paths fall back to reference implementations. Check `trace_warmup.gpu_near` to confirm whether CUDA near-field acceleration is active. `--dry-run` only prints the resolved command. Neither command launches a simulator or sends model requests. Run `python3 run.py <profile> --help` for full options.
 
-| 环境入口 | 任务 | 物理设备和相机 | 默认时钟和收尾 |
+| Profile | Tasks | Embodiment & Cameras | Default Clock & Settlement |
 | --- | --- | --- | --- |
-| [libero](configs/libero.json) | LIBERO10-Collision t00 至 t09 | Panda 20 Hz，绝对 OSC，外部和腕部 | 模型等待时暂停，结尾 10 步受检静置 |
-| [dynamic](configs/dynamic.json) | ReHAM Dynamic | Panda 20 Hz，绝对 OSC，外部和腕部 | 按推理、感知和规划耗时推进，结尾 10 步受检静置 |
-| [robolab](configs/robolab.json) | RoboLab-120 | DROID 15 Hz，补偿关节 PD，左右外部和腕部 | 官方主线程锁步，单独计算宿主收尾 |
+| [libero](configs/libero.json) | LIBERO10-Collision `t00`–`t09` | Panda 20 Hz, absolute OSC, external + wrist | Pauses during model wait; 10-step checked settle at end |
+| [dynamic](configs/dynamic.json) | ReHAM Dynamic | Panda 20 Hz, absolute OSC, external + wrist | Advances by inference, perception, and planning latency; 10-step checked settle at end |
+| [robolab](configs/robolab.json) | RoboLab-120 | DROID 15 Hz, compensated joint PD, left/right external + wrist | Official main-thread lockstep; separate host settlement |
 
-三者使用同一份 [Policy](src/reham/agent/policy.py)。先前的 Fast、Dyna 修复版和 RoboLab C（full + F7/F8/F9）仅用于历史对照。[架构说明](docs/ARCHITECTURE.md) 解释了什么决定动态预测、何时可以切换候选以及如何核对同一份策略。
+All three profiles run the exact same [Policy](src/reham/agent/policy.py). Earlier Fast, Dyna-fixed, and RoboLab C (`full + F7/F8/F9`) variants are kept for historical comparison only. [ARCHITECTURE.md](docs/ARCHITECTURE.md) explains what triggers dynamic prediction, when candidate switching is permitted, and how to audit policy parity across profiles.
 
-## 用固定回复运行
+## Replayed-Response Runs
 
-以下示例需要真实模拟器和相应 GPU。输入文件只固定模型回复，感知、规划和执行仍根据实时观测运行。回放耗尽会结束请求，绝不会回退到在线模型。
+The examples below require the real simulators and a compatible GPU. Replay files fix only the model outputs—perception, planning, and execution still run against live observations. Once a replay file is exhausted, the session stops and never falls back to a live model.
 
 ```bash
 python3 run.py libero --task t00 --episode 0 --gpu 0 \
@@ -56,13 +61,13 @@ python3 run.py robolab --task-dirs benchmark --task BlockStackingOrderAgnosticTa
     --device cuda:0 --video-mode none --replay-responses tests/fixtures/manipulation/robolab.jsonl
 ```
 
-- 第一条只等待一拍再请求完成。后两条演练一次局部抓放，随后按脚本报告 `blocked`。这些样例的目的、证据和已知局限见 [验证报告](docs/VALIDATION.md)。
-- 统一动作格式为 JSON 数组或 JSONL，每条含 `s`、`why`、`meas`、`ops`、`boxes`。所有环境均支持同轮测量与执行、单独测量、视觉检查点、返修和完成复核。使用提示词列出的视图名。历史日志转换工具只在 [offline](src/reham/offline) 中使用。
-- Panda 的 `--gpu` 采用物理 PCI 顺序，进程内部使用 CUDA 0。RoboLab 沿用 Isaac Lab 设备参数。物理等待补偿会受到运行负载影响。固定的模拟推理时延不能代替线上模型时延。
+- The first fixture waits one tick and requests finish. The other two execute a local pick-and-place sequence and then report `blocked` as scripted. See [VALIDATION.md](docs/VALIDATION.md) for the purpose, evidence, and known limitations of each fixture.
+- The unified action format is a JSON array or JSONL where each record contains `s`, `why`, `meas`, `ops`, and `boxes`. Every environment supports combined measure-and-execute turns, measure-only turns, visual checkpoints, rework, and finish verification using the view names listed in the prompt. Legacy log converters live exclusively under [offline](src/reham/offline).
+- For Panda, `--gpu` uses physical PCI ordering and exposes the selected device as `CUDA 0` inside the worker process. RoboLab follows Isaac Lab device arguments. Real-time wait compensation is sensitive to host load; fixed simulated inference latency is not a substitute for live online latency.
 
-## 运行在线策略
+## Online Policy Evaluation
 
-移除 `--replay-responses` 后会发送真实模型请求。支持 `OPENAI_API_KEY` 或项目的 ChatGPT 授权。默认授权目录为 `~/.config/reham/chatgpt_plan`，也可指定 `REHAM_AUTH_STORE`。授权工具为 `scripts/chatgpt_login.py`。仓库不含凭据。
+Removing `--replay-responses` sends live model requests. Authentication supports `OPENAI_API_KEY` or the project's ChatGPT OAuth flow (default store: `~/.config/reham/chatgpt_plan`, override via `REHAM_AUTH_STORE`; login helper: `scripts/chatgpt_login.py`). No credentials are stored in this repository.
 
 ```bash
 python3 run.py libero --task t00 --episode 0 --gpu 0
@@ -70,28 +75,28 @@ python3 run.py dynamic --task belt_pick --init 0 --gpu 0
 python3 run.py robolab --task-dirs benchmark --task JugsOnShelfTask --device cuda:0
 ```
 
-Panda 用 `--out` 设置输出目录。RoboLab 用 `--output-folder-name`，默认 headless、seed 0、default 指令，每次一个环境，每任务一局。查看每局的 `events.jsonl` 和 `steps.jsonl` 可核对策略、相机、预算和逐步控制回执。Panda 汇总写入 `summary.json`，RoboLab 官方汇总写入 `episode_results.jsonl`。策略提交完成、环境终止和官方成功是独立字段。
+Use `--out` to set the output directory for Panda profiles and `--output-folder-name` for RoboLab (defaults: headless, seed `0`, `default` instruction, one environment at a time, one episode per task). Inspect per-episode `events.jsonl` and `steps.jsonl` to audit policy decisions, camera views, budgets, and per-tick control receipts. Panda aggregates into `summary.json`, while RoboLab writes official aggregates to `episode_results.jsonl`. Policy finish submission, environment termination, and official task success are recorded as separate fields.
 
-## 离线回归
+## Offline Regression Tests
 
 ```bash
 python3 scripts/test.py --mesa
 python3 scripts/test.py --gpu 0 --mesa
 ```
 
-默认禁用 CUDA。用 `--only panda` 运行共用核心、场景、TRACE 和 Panda 测试，用 `--only droid` 运行关节驱动和宿主测试。`--mesa` 增加三条基于 OSMesa 的 MuJoCo 控制烟测，使用空分割候选。真实 SAM、GPU 规划和官方宿主回放单独验证。详见 [验收矩阵与复现步骤](docs/VALIDATION.md)。
+CUDA is disabled by default. Use `--only panda` to run shared core, world, TRACE, and Panda tests, or `--only droid` for joint-drive and host tests. `--mesa` adds three OSMesa-based MuJoCo control smoke tests with empty segmentation proposals. Real SAM perception, GPU planning, and official host replays are validated separately; see the [validation matrix and reproduction guide](docs/VALIDATION.md).
 
-## 运行环境
+## Runtime Setup
 
-本机已用被 Git 忽略的链接接好外部资源。源代码不需要三个旧算法仓库，完整复制时需另外提供模拟器、模型和相应依赖。这里采用源码检出目录运行，`pyproject.toml` 只声明 Python 包的基础依赖，模拟器和数据单独准备。
+External resources are linked via Git-ignored paths. The source tree does not depend on the three legacy algorithm repositories; a fresh checkout only needs the simulators, model checkpoints, and runtime dependencies prepared separately (`pyproject.toml` declares only the base Python package dependencies).
 
-如果本机已有配置好的 ReHAM 副本，可以在新检出目录执行以下命令。脚本解析并直接链接外部资源，不链接旧副本的源码。
+If you already have a configured ReHAM checkout on the same machine, run the following in a new checkout to resolve and link external assets directly (without linking the old checkout's source code):
 
 ```bash
 python3 scripts/link_runtime.py --from-checkout /path/to/configured/ReHAM_v1
 ```
 
-也可逐项配置。脚本接受部分参数，已有不同目标时会停止并保留原文件。
+You can also link each dependency individually. The script accepts partial flags and aborts without overwriting if an existing link points elsewhere:
 
 ```bash
 python3 scripts/link_runtime.py \
@@ -101,8 +106,8 @@ python3 scripts/link_runtime.py \
   --checkpoint /path/to/sam3.1_multiplex.pt
 ```
 
-- Panda 环境为 Python 3.10、MuJoCo 3.2.6、robosuite 1.4.1、PyTorch 2.10.0+cu128、Triton 3.6.0。使用适配过的 LIBERO 和 Libero10-Collision 数据。
-- DROID 环境为 Python 3.12、Isaac Sim 6.0.1.0、Isaac Lab 3.0.0b2.post1、PyTorch 2.11.0+cu128。需要已配置的 RoboLab 环境与其场景资产。
-- 支持用 `REHAM_PANDA_PYTHON`、`REHAM_DROID_PYTHON` 指定解释器绝对路径，用 `REHAM_SAM3_CHECKPOINT` 指定 SAM 3.1 权重。DROID 使用的预计算几何随仓库保存。
+- **Panda environment**: Python 3.10, MuJoCo 3.2.6, robosuite 1.4.1, PyTorch 2.10.0+cu128, Triton 3.6.0, with adapted LIBERO and Libero10-Collision assets.
+- **DROID environment**: Python 3.12, Isaac Sim 6.0.1.0, Isaac Lab 3.0.0b2.post1, PyTorch 2.11.0+cu128, with a configured RoboLab environment and scene assets.
+- Interpreter paths can be overridden via `REHAM_PANDA_PYTHON` and `REHAM_DROID_PYTHON`, and the SAM 3.1 checkpoint path via `REHAM_SAM3_CHECKPOINT`. Precomputed DROID geometry is included in this repository.
 
-来源、资产许可、适配边界和已验证范围见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for provenance, asset licenses, adapter boundaries, and verified scope.
